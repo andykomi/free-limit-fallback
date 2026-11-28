@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fast local checks before commit. The full gate needs a clean tree, so it runs
+# after the commit (or in CI), not here.
+set -eu
+
+python tools/gost/gost.py secrets
+python tools/gost/gost.py sast
+python tools/gost/gost.py deps
+python -m unittest discover -s tests -v

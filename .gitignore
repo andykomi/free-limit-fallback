@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.gost/reports/
+.gost/cache/
+.venv/
+venv/
+node_modules/
+dist/
+build/
+target/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Локальные секреты и состояние, которое не должно попасть в репозиторий.
+.env
+.env.*
+.gost/local.json
+*.log
+free-limit-fallback.state.json

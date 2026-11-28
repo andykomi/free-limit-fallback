@@ -1,0 +1,30 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:96a62e85-cebf-57c0-a126-0378d2bc2cf6",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "gost-gate",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "application",
+      "name": "free-limit-fallback",
+      "version": "1.0.0"
+    },
+    "properties": [
+      {
+        "name": "GOST:standard",
+        "value": "ГОСТ Р 56939-2024"
+      }
+    ]
+  },
+  "components": []
+}

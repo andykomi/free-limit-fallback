@@ -1,0 +1,49 @@
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: PowerShell static checks
+        shell: powershell
+        run: powershell -NoProfile -File tests/verify-setup.ps1
+
+      - name: Unit tests
+        shell: pwsh
+        run: python -m unittest discover -s tests -v
+
+      - name: GOST gate
+        shell: pwsh
+        run: python tools/gost/gost.py gate --run-tests
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gost-reports
+          path: |
+            .gost/reports/
+            docs/security/SBOM.json
+            docs/security/SHA256SUMS
+          if-no-files-found: warn
+          retention-days: 30
